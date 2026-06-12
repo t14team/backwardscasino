@@ -1,0 +1,199 @@
+﻿@model List<FinlandCasinoHotels.Models.HotelCard>
+@{
+    ViewData["Title"] = "Home";
+    var featured = Model.First();
+    var others = Model.Skip(1).ToList();
+}
+
+<section class="hero">
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <span class="hero-badge">Play Different</span>
+        <h1>Premium Casino Hotels, Reimagined</h1>
+        <p>Step into a world where luxury hospitality meets high-stakes excitement — curated casino resorts across Europe with signature suites, elite gaming floors, and nightlife that never sleeps.</p>
+        <div class="hero-actions">
+            <a class="btn btn-gold" asp-action="Contact">Book Your Stay</a>
+            <a class="btn btn-outline-gold" asp-action="About">Our Story</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <span class="stat-number">4</span>
+                <span class="stat-label">Elite Properties</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">18+</span>
+                <span class="stat-label">Gaming Age</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span class="stat-label">Casino Floor</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Destinations</span>
+            <h2>Featured Casino Hotels</h2>
+            <p>From Helsinki's waterfront to Monaco's golden coast — handpicked properties where refined design and world-class gaming create an experience unlike any other.</p>
+        </div>
+        <div class="hotel-showcase">
+            <div class="hotel-row fade-in">
+                <div class="hotel-row-visual">
+                    <span class="hotel-visual-icon">@featured.Icon</span>
+                </div>
+                <div class="hotel-row-content">
+                    <span class="hotel-location">@featured.Location</span>
+                    <h3>@featured.Name</h3>
+                    <p>@featured.Description</p>
+                    <div class="amenity-tags">
+                        @foreach (var amenity in featured.Amenities)
+                        {
+                            <span class="amenity-tag">@amenity</span>
+                        }
+                    </div>
+                    <a class="btn btn-outline-gold mt-3" asp-action="Contact">Reserve Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="hotel-grid">
+            @foreach (var hotel in others)
+            {
+                <div class="hotel-card fade-in">
+                    <div class="hotel-card-visual">@hotel.Icon</div>
+                    <div class="hotel-card-body">
+                        <span class="hotel-location">@hotel.Location</span>
+                        <h3>@hotel.Name</h3>
+                        <p>@hotel.Description</p>
+                        <div class="amenity-tags">
+                            @foreach (var amenity in hotel.Amenities)
+                            {
+                                <span class="amenity-tag">@amenity</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section features-section">
+    <div class="container">
+        <div class="section-header fade-in">
+            <span class="section-label">Why Backwards Casino</span>
+            <h2>The Complete Casino Experience</h2>
+            <p>More than gaming — a full luxury escape built around bold interiors, exceptional service, and unforgettable nights.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎩</div>
+                <h3>White-Glove Service</h3>
+                <p>Personalized concierge, private check-in, and attentive staff at every property — hospitality that anticipates your every need.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🎰</div>
+                <h3>Elite Gaming</h3>
+                <p>State-of-the-art slot floors, private high-limit salons, poker rooms, and live dealer tables in atmospheres designed for serious play.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🍸</div>
+                <h3>Signature Nightlife</h3>
+                <p>Rooftop lounges, Michelin-starred restaurants, and live entertainment — because the night is just the beginning.</p>
+            </div>
+            <div class="feature-card fade-in">
+                <div class="feature-icon">🛎️</div>
+                <h3>Luxury Suites</h3>
+                <p>Designer rooms with panoramic city views, marble bathrooms, and premium amenities for the discerning traveler.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section experience-sections">
+    <div class="container">
+        <div class="experience-block fade-in" id="accommodation">
+            <div class="experience-header">
+                <span class="section-label">Accommodation</span>
+                <h2>Designer Suites &amp; Private Residences</h2>
+            </div>
+            <div class="experience-body">
+                <p>
+                    Every room at Backwards Casino properties is crafted for comfort and style — rich textures, ambient lighting,
+                    and floor-to-ceiling windows framing city skylines and waterfront horizons. From executive suites to
+                    penthouse residences with private terraces, luxury is the standard.
+                </p>
+                <p>
+                    Whether you're here for a weekend of gaming or an extended business retreat, our accommodations provide
+                    the perfect sanctuary between sessions at the tables and evenings on the town.
+                </p>
+            </div>
+        </div>
+
+        <div class="experience-block fade-in" id="gaming">
+            <div class="experience-header">
+                <span class="section-label">Gaming Experience</span>
+                <h2>Casino Floors Built for High Rollers</h2>
+            </div>
+            <div class="experience-body">
+                <p>
+                    Our casino floors combine cutting-edge gaming technology with refined European elegance. Enjoy
+                    thousands of slot machines, blackjack, roulette, baccarat, and poker in spacious environments
+                    accented by dramatic lighting and premium finishes.
+                </p>
+                <p>
+                    High-limit salons, VIP gaming lounges, and private table reservations offer something for every player —
+                    from first-time visitors to seasoned high rollers seeking an exclusive setting.
+                </p>
+            </div>
+        </div>
+
+        <div class="experience-block fade-in" id="wellness">
+            <div class="experience-header">
+                <span class="section-label">Spa &amp; Wellness</span>
+                <h2>Recharge Between the Tables</h2>
+            </div>
+            <div class="experience-body">
+                <p>
+                    Balance the excitement of the casino floor with world-class wellness facilities. Our spa centers
+                    feature deep-tissue massage, hydrotherapy pools, saunas, and treatment suites designed for
+                    complete relaxation and recovery.
+                </p>
+                <p>
+                    Fitness centers, personal training, and in-room wellness services — because true luxury
+                    means taking care of body and mind as much as enjoying the thrill of the game.
+                </p>
+            </div>
+        </div>
+
+        <div class="experience-block experience-block-highlight fade-in" id="responsible-gaming">
+            <div class="experience-header">
+                <span class="section-label">Responsible Gaming</span>
+                <h2>Play Responsibly — Guests 18+ Only</h2>
+            </div>
+            <div class="experience-body">
+                <p>
+                    Casino gaming at Backwards Casino properties is available exclusively to guests aged 18 and older, in
+                    compliance with local gaming regulations. We are committed to promoting responsible play and ensuring
+                    gaming remains an entertaining part of your stay.
+                </p>
+                <p>
+                    Self-exclusion programs, spending limits, and trained support staff are available at every property.
+                    If you or someone you know needs help, resources are always within reach.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-banner fade-in">
+            <h2>Your Table Is Waiting</h2>
+            <p>Reserve your stay at one of Europe's finest casino hotels — where bold design meets world-class gaming.</p>
+            <a class="btn btn-gold" asp-action="Contact">Plan Your Visit</a>
+        </div>
+    </div>
+</section>
